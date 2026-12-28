@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pulso do Mercado</title>
-<meta name="claude:search" content="Site de resumos diários do mercado financeiro dos EUA e do Brasil, em português. Mostra cotações ao vivo, a manchete do dia, os principais números, um gráfico de barras com a variação de cada mercado, um painel de preços, tendências pouco faladas, notícias, agenda e o histórico dos dias. Visual de terminal financeiro moderno, em tons de grafite e azul petróleo, com números em fonte monoespaçada.">
+<meta name="claude:search" content="Site de resumos diários do mercado financeiro dos EUA e do Brasil, em português. Mostra cotações ao vivo num quadro escuro, a manchete do dia, os principais números, um gráfico de barras com a variação de cada mercado, um painel de preços, tendências pouco faladas, notícias, agenda e o histórico dos dias. Visual de terminal financeiro moderno, em tons de grafite e azul petróleo, com números em fonte monoespaçada.">
 <meta name="description" content="Resumos diários do mercado americano e brasileiro: preços, notícias, agenda e tendências pouco faladas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=10">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -27,7 +27,6 @@
     <button data-go="noticias">Notícias</button>
     <button data-go="painel">Painel de preços</button>
     <button data-go="dia">Ao longo do dia</button>
-    <button data-go="aovivo">Ao vivo</button>
     <button data-go="tendencias">Tendências</button>
     <button data-go="agenda">Agenda</button>
     <button data-go="historico">Histórico</button>
@@ -47,9 +46,10 @@
       <figure class="hero-graf">
         <figcaption>
           <strong>Quanto cada mercado anda agora</strong>
-          <span>Variação do dia, atualizada sozinha. O atraso de cada cotação está em Mercado ao vivo.</span>
+          <span>Variação do dia, atualizada sozinha.</span>
         </figcaption>
         <div class="tv-alvo hero-vivo" id="heroVivo"></div>
+        <p class="nota atraso-nota">Moedas e cripto em tempo real. Ibovespa com 15 minutos de atraso. S&amp;P 500, Nasdaq e Dow por contratos da FOREX.com, que acompanham os índices de perto.</p>
       </figure>
     </div>
   </section>
@@ -70,10 +70,7 @@
   <section id="painel" class="faixa alt">
     <div class="wrap">
       <h2>Painel de preços</h2>
-      <p class="sub">Preços que se atualizam sozinhos, separados por mercado.</p>
-      <div class="vivo-box precos-vivo tv-alvo" id="painelVivo"></div>
-      <h3 class="so-resumo">Só nos resumos</h3>
-      <p class="sub">Estes não entram nas cotações gratuitas, então mostram a última leitura do resumo, com a hora ao lado.</p>
+      <p class="sub" id="painelSub">Dólar, euro, iene, bitcoin e ether se atualizam a cada minuto. Os demais mostram a última leitura do resumo, com a hora ao lado, e estão ao vivo na tabela do topo.</p>
       <div class="painel" id="painelTab"></div>
     </div>
   </section>
@@ -92,24 +89,6 @@
         <div class="div-bars" id="movBars" role="img" aria-label="Variação percentual de cada mercado no último resumo"></div>
         <p class="nota" id="movFora"></p>
       </figure>
-    </div>
-  </section>
-
-  <section id="aovivo" class="faixa alt">
-    <div class="wrap">
-      <h2>Mercado ao vivo</h2>
-      <p class="sub">Cotações que se atualizam sozinhas enquanto a página está aberta. A análise de cada dia continua logo abaixo, nos resumos.</p>
-      <div class="vivo">
-        <div class="vivo-box" id="vivoBox"></div>
-        <ul class="atraso">
-          <li><b>Moedas e cripto:</b> em tempo real.</li>
-          <li><b>Ibovespa:</b> com 15 minutos de atraso.</li>
-          <li><b>S&amp;P 500, Nasdaq e Dow:</b> contratos da FOREX.com que acompanham os índices de perto, mas não são a cotação oficial.</li>
-          <li><b>Nikkei, Hang Seng, Kospi e DAX:</b> valor de fechamento do dia em cada bolsa.</li>
-          <li><b>Petróleo e ouro:</b> cotações de referência do TradingView, que podem ter atraso.</li>
-          <li><b>Juros americanos e VIX:</b> seguem nos resumos, porque não entram nas cotações gratuitas.</li>
-        </ul>
-      </div>
     </div>
   </section>
 
@@ -150,11 +129,11 @@
 <footer class="rodape">
   <div class="wrap">
     <p><strong id="rodNome">Pulso do Mercado</strong>. Conteúdo informativo, montado a partir de fontes públicas. Não é recomendação de investimento.</p>
-    <p class="nota">Preços podem ter atraso e mudar ao longo do dia. Confira a fonte antes de decidir.</p>
+    <p class="nota">Preços podem ter atraso e mudar ao longo do dia. Confira a fonte antes de decidir. Cotações ao vivo: TradingView; dólar, euro e iene no painel: AwesomeAPI; cripto no painel: Binance.</p>
   </div>
 </footer>
 
 <div class="tip" id="tip" role="tooltip" hidden></div>
-<script src="assets/app.js?v=8"></script>
+<script src="assets/app.js?v=10"></script>
 </body>
 </html>

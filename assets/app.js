@@ -68,16 +68,13 @@ function renderBars(d) {
   });
 }
 
-const AO_VIVO = new Set(['S&P 500','Nasdaq','Dow Jones','Ibovespa','Dólar/real','DXY','Euro','Iene por dólar','Ouro','Brent','WTI','Bitcoin','Ether','Nikkei','Hang Seng','Kospi','DAX futuro','Bitcoin futuro']);
 function renderPainel(d) {
-  const grupos = d.precos.map(g => ({...g, itens: g.itens.filter(i => !AO_VIVO.has(i.nome))})).filter(g => g.itens.length);
-  $('painelTab').innerHTML = grupos.length ? '' : '<p class="vazio">Neste dia, todos os mercados do resumo estão nas cotações ao vivo.</p>';
-  $('painelTab').innerHTML += grupos.map(g => `
+  $('painelTab').innerHTML = d.precos.map(g => `
     <div class="grupo">
       <h3>${esc(g.grupo)}</h3>
       <table>
         <thead><tr><th>Ativo</th><th>Último</th><th>Var.</th><th>Ref.</th></tr></thead>
-        <tbody>${g.itens.map(i => `<tr>
+        <tbody>${g.itens.map(i => `<tr data-nome="${esc(i.nome)}">
           <td class="nome">${esc(i.nome)}${i.nota ? `<span class="nt">${esc(i.nota)}</span>` : ''}</td>
           <td>${esc(fmtVal(i))}</td>
           <td class="var">${i.var == null ? '<span class="r">—</span>' : `<span>${tri(i.var)}${esc(fmtVar(i.var))}</span>`}</td>
@@ -182,7 +179,8 @@ async function abrirDia(data) {
   $('topMeta').textContent = ok === indice.dias[0].data ? 'Último resumo: ' + d.rotulo.split(',')[0] + ', ' + d.atualizado : 'Vendo o arquivo de ' + d.rotulo;
   $('kpiTit').textContent = 'Números do resumo das ' + d.atualizado + ', para comparar com agora';
   $('movTit').textContent = 'Como cada mercado andava no resumo das ' + d.atualizado;
-  renderKpis(d); renderBars(d); renderPainel(d); renderLinha(d); renderTend(d); renderTextos(d); renderHist();
+  renderKpis(d); renderBars(d); renderPainel(d);
+  if (ok === indice.dias[0].data) precosAoVivo(); renderLinha(d); renderTend(d); renderTextos(d); renderHist();
 }
 
 document.addEventListener('click', e => {
@@ -197,6 +195,7 @@ document.addEventListener('click', e => {
   }
 });
 addEventListener('hashchange', () => abrirDia(location.hash.slice(1)));
+setInterval(() => { if (!document.hidden && diaAtual === indice?.dias[0].data) precosAoVivo(); }, 60000);
 
 // Cotações ao vivo (widgets gratuitos do TradingView)
 const VIVO = {
@@ -236,41 +235,56 @@ function montarAoVivo() {
   const dk = escuro();
   const cores = dk ? {up: '#3fa4cc', dn: '#e07f57', grid: 'rgba(36,50,60,0.6)', font: '#93a3ae', act: 'rgba(63,164,204,0.14)'}
                    : {up: '#1a86a8', dn: '#c8553a', grid: 'rgba(211,221,227,0.7)', font: '#4f5f6a', act: 'rgba(26,134,168,0.12)'};
-  const painel = widgetTV($('vivoBox'), 'embed-widget-market-overview.js', {
-    colorTheme: dk ? 'dark' : 'light', dateRange: '1D', showChart: true, locale: 'br',
-    width: '100%', height: '100%', isTransparent: true, showSymbolLogo: true, showFloatingTooltip: true,
-    plotLineColorGrowing: cores.up, plotLineColorFalling: cores.dn,
-    belowLineFillColorGrowing: 'rgba(0,0,0,0)', belowLineFillColorFalling: 'rgba(0,0,0,0)',
-    belowLineFillColorGrowingBottom: 'rgba(0,0,0,0)', belowLineFillColorFallingBottom: 'rgba(0,0,0,0)',
-    gridLineColor: cores.grid, scaleFontColor: cores.font, symbolActiveColor: cores.act,
-    tabs: VIVO.tabs
-  }, 'Mercados');
   widgetTV($('fita'), 'embed-widget-ticker-tape.js', {
     symbols: VIVO.tabs.flatMap(t => t.symbols).map(x => ({proName: x.s, title: x.d})),
     showSymbolLogo: true, isTransparent: true, displayMode: 'adaptive', colorTheme: 'dark', locale: 'br'
   }, 'Cotações');
   const quotes = (alvo, grupos) => widgetTV(alvo, 'embed-widget-market-quotes.js', {
     width: '100%', height: '100%', symbolsGroups: grupos, showSymbolLogo: true,
-    isTransparent: true, colorTheme: dk ? 'dark' : 'light', locale: 'br'
+    isTransparent: true, colorTheme: 'dark', locale: 'br'
   }, 'Cotações');
   const nm = x => ({name: x.s, displayName: x.d});
   quotes($('heroVivo'), [{name: 'Agora', symbols: [
     {s: 'FOREXCOM:SPXUSD', d: 'S&P 500'}, {s: 'FOREXCOM:NSXUSD', d: 'Nasdaq 100'}, {s: 'FOREXCOM:DJI', d: 'Dow Jones'},
     {s: 'BMFBOVESPA:IBOV', d: 'Ibovespa'}, {s: 'FX_IDC:USDBRL', d: 'Dólar/real'}, {s: 'CAPITALCOM:DXY', d: 'DXY'},
     {s: 'CMCMARKETS:GOLD', d: 'Ouro'}, {s: 'TVC:UKOIL', d: 'Petróleo Brent'}, {s: 'BITSTAMP:BTCUSD', d: 'Bitcoin'}].map(nm)}]);
-  quotes($('painelVivo'), [
-    {name: 'Bolsas', symbols: [...VIVO.tabs[0].symbols, {s: 'INDEX:HSI', d: 'Hang Seng'}, {s: 'INDEX:KSIC', d: 'Kospi'}, {s: 'INDEX:DEU40', d: 'DAX'}].map(nm)},
-    ...VIVO.tabs.slice(1).map(t => ({name: t.title, symbols: t.symbols.map(nm)}))
-  ]);
   setTimeout(() => {
-    for (const id of ['heroVivo', 'painelVivo']) if (!$(id).querySelector('iframe')) $(id).innerHTML = '<div class="vivo-off">As cotações ao vivo aparecem no site publicado.</div>';
-    if (!painel.querySelector('iframe')) {
-      $('vivoBox').innerHTML = '<div class="vivo-off">As cotações ao vivo do TradingView aparecem no site publicado. Esta prévia não consegue carregar conteúdo de fora.</div>';
-      $('fita').hidden = true;
-    }
+    for (const id of ['heroVivo']) if (!$(id).querySelector('iframe')) $(id).innerHTML = '<div class="vivo-off">As cotações ao vivo aparecem no site publicado.</div>';
+    if (!$('fita').querySelector('iframe')) $('fita').hidden = true;
   }, 7000);
 }
 montarAoVivo();
+
+// Painel de preços: preenche dólar, euro, iene e cripto com fontes grátis, a cada minuto
+const FONTES = {
+  'Dólar/real': {f: 'awe', k: 'USDBRL', pre: 'R$ ', casas: 4},
+  'Euro': {f: 'awe', k: 'EURUSD', pre: 'US$ ', casas: 4},
+  'Iene por dólar': {f: 'awe', k: 'USDJPY', casas: 2},
+  'Bitcoin': {f: 'bin', k: 'BTCUSDT', pre: 'US$ ', casas: 0},
+  'Ether': {f: 'bin', k: 'ETHUSDT', pre: 'US$ ', casas: 0}
+};
+const hhmm = () => new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo'});
+async function precosAoVivo() {
+  const vals = {};
+  try {
+    const r = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-USD,USD-JPY');
+    if (r.ok) { const j = await r.json(); for (const k in j) vals[k] = {v: +j[k].bid, c: +j[k].pctChange, base: 'dia'}; }
+  } catch (e) { console.warn('awesomeapi', e); }
+  try {
+    const r = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=' + encodeURIComponent('["BTCUSDT","ETHUSDT"]'));
+    if (r.ok) { for (const t of await r.json()) vals[t.symbol] = {v: +t.lastPrice, c: +t.priceChangePercent, base: '24h'}; }
+  } catch (e) { console.warn('binance', e); }
+  const agora = hhmm();
+  document.querySelectorAll('#painelTab tr[data-nome]').forEach(tr => {
+    const f = FONTES[tr.dataset.nome]; const x = f && vals[f.k];
+    if (!x || !isFinite(x.v)) return;
+    const td = tr.children;
+    td[1].textContent = (f.pre || '') + num(x.v, f.casas);
+    td[2].innerHTML = isFinite(x.c) ? `<span>${tri(x.c)}${esc(fmtVar(x.c))}</span>` : '<span class="r">—</span>';
+    td[3].innerHTML = `<span class="vivo-tag">ao vivo</span> ${esc(agora)}${x.base === '24h' ? ' · 24h' : ''}`;
+    tr.classList.add('ao-vivo');
+  });
+}
 
 (async () => {
   try {

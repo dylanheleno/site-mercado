@@ -64,7 +64,10 @@ h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.015em}
 .tri.dn{border-top:8px solid var(--dn)}
 .tri.eq{width:9px;height:3px;border:0;background:var(--mut);border-radius:2px}
 
-.hero-graf{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 12px 10px}
+.hero-graf{margin:0;background:var(--deep);color:var(--deep-ink);border:1px solid var(--dline);border-radius:10px;padding:20px 12px 12px}
+.hero-graf figcaption span{color:var(--deep-mut)}
+.hero-graf .tv-cr,.hero-graf .tv-cr a{color:var(--deep-mut)}
+.hero-graf .atraso-nota{color:var(--deep-mut);padding:0 8px;margin-top:6px}
 .hero-graf figcaption{display:flex;flex-direction:column;gap:2px;margin-bottom:14px}
 .hero-graf figcaption strong{font-size:18px;font-weight:800}
 .hero-graf figcaption span{font-size:13.5px;color:var(--mut)}
@@ -203,6 +206,8 @@ tr:hover td{background:var(--band)}
 .resumo-graf figcaption{display:flex;flex-direction:column;gap:2px;margin-bottom:14px}
 .resumo-graf figcaption strong{font-size:18px;font-weight:700}
 .resumo-graf figcaption span{font-size:13.5px;color:var(--mut)}
+
+.vivo-tag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--up);border:1px solid var(--up);border-radius:999px;padding:0 6px;margin-right:2px;font-family:"IBM Plex Sans",system-ui,sans-serif}
 
 /* rodapé e tooltip */
 .rodape{background:var(--deep);color:var(--deep-mut);padding:34px 0 40px;font-size:15px}
