@@ -95,12 +95,13 @@ const MINI = {
 function miniQuadros() {
   document.querySelectorAll('#painelTab tr[data-nome]').forEach(tr => {
     const sym = MINI[tr.dataset.nome]; if (!sym) return;
-    const antes = [...tr.children].slice(1).map(td => td.cloneNode(true));
+    const antes = [...tr.children].map(td => td.cloneNode(true));
     const td = document.createElement('td');
-    td.colSpan = 3; td.className = 'mini-td';
+    td.colSpan = 4; td.className = 'mini-td';
+    const rot = document.createElement('div'); rot.className = 'mini-nome'; rot.textContent = tr.dataset.nome;
     const alvo = document.createElement('div'); alvo.className = 'mini';
-    td.append(alvo);
-    [...tr.children].slice(1).forEach(c => c.remove());
+    td.append(rot, alvo);
+    [...tr.children].forEach(c => c.remove());
     tr.append(td); tr.classList.add('com-mini');
     widgetTV(alvo, 'embed-widget-mini-symbol-overview.js', {
       symbol: sym, width: '100%', height: '100%', locale: 'br', dateRange: '1D',
