@@ -197,9 +197,9 @@ const VIVO = {
       {s: 'FOREXCOM:SPXUSD', d: 'S&P 500'}, {s: 'FOREXCOM:NSXUSD', d: 'Nasdaq 100'}, {s: 'FOREXCOM:DJI', d: 'Dow Jones'},
       {s: 'BMFBOVESPA:IBOV', d: 'Ibovespa'}, {s: 'INDEX:NKY', d: 'Nikkei 225'}]},
     {title: 'Moedas', symbols: [
-      {s: 'FX_IDC:USDBRL', d: 'Dólar/real'}, {s: 'INDEX:DXY', d: 'DXY'}, {s: 'FX_IDC:EURUSD', d: 'Euro/dólar'}, {s: 'FX_IDC:USDJPY', d: 'Dólar/iene'}]},
-    {title: 'Juros e commodities', symbols: [
-      {s: 'TVC:US10Y', d: 'Treasury 10 anos'}, {s: 'TVC:USOIL', d: 'Petróleo WTI'}, {s: 'TVC:UKOIL', d: 'Petróleo Brent'}, {s: 'CMCMARKETS:GOLD', d: 'Ouro'}]},
+      {s: 'FX_IDC:USDBRL', d: 'Dólar/real'}, {s: 'CAPITALCOM:DXY', d: 'DXY'}, {s: 'FX_IDC:EURUSD', d: 'Euro/dólar'}, {s: 'FX_IDC:USDJPY', d: 'Dólar/iene'}]},
+    {title: 'Commodities', symbols: [
+      {s: 'TVC:USOIL', d: 'Petróleo WTI'}, {s: 'TVC:UKOIL', d: 'Petróleo Brent'}, {s: 'CMCMARKETS:GOLD', d: 'Ouro'}]},
     {title: 'Cripto', symbols: [
       {s: 'BITSTAMP:BTCUSD', d: 'Bitcoin'}, {s: 'BITSTAMP:ETHUSD', d: 'Ether'}]}
   ]
