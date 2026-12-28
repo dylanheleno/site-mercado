@@ -56,7 +56,7 @@ h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.015em}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .kpi{padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px}
 .kpi .n{font-size:13.5px;font-weight:600;color:var(--mut)}
-.kpi .v{font-family:var(--mono);font-weight:600;font-size:clamp(19px,2.1vw,25px);font-weight:800;letter-spacing:-.01em;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .v{font-family:var(--mono);font-weight:600;font-size:clamp(19px,2.1vw,25px);letter-spacing:-.01em;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
 .kpi .c{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
 .kpi .r{font-size:12.5px;color:var(--mut);font-weight:400}
 .tri{display:inline-block;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;flex:none}
@@ -111,7 +111,7 @@ tr:hover td{background:var(--band)}
 .sm-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .sm-h b{font-size:15px}
 .sm-h .c{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sm .v{font-family:var(--mono);font-weight:600;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;margin:2px 0 4px}
+.sm .v{font-family:var(--mono);font-weight:600;font-size:24px;font-variant-numeric:tabular-nums;margin:2px 0 4px}
 .sm svg{display:block;width:100%;height:110px;overflow:visible}
 .sm svg text{font:12px "IBM Plex Sans",system-ui,sans-serif;fill:var(--mut)}
 .sm .gl{stroke:var(--grid);stroke-width:1}
