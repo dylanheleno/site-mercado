@@ -88,7 +88,7 @@ function renderPainel(d) {
 // Mini quadros do TradingView nas linhas que não têm fonte própria ao vivo
 const MINI = {
   'S&P 500': 'FOREXCOM:SPXUSD', 'Nasdaq': 'FOREXCOM:NSXUSD', 'Dow Jones': 'FOREXCOM:DJI',
-  'Ibovespa': 'BMFBOVESPA:IBOV', 'Nikkei': 'INDEX:NKY', 'Hang Seng': 'INDEX:HSI', 'Kospi': 'INDEX:KSIC',
+  'Ibovespa': 'BMFBOVESPA:IBOV',
   'DXY': 'CAPITALCOM:DXY',
   'Ouro': 'CMCMARKETS:GOLD', 'Brent': 'TVC:UKOIL', 'WTI': 'TVC:USOIL'
 };
@@ -298,7 +298,7 @@ const hhmm = () => new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minu
 function textoPainel() {
   const vivos = document.querySelectorAll('#painelTab tr.ao-vivo').length;
   const minis = document.querySelectorAll('#painelTab tr.com-mini').length;
-  if (minis) $('painelSub').textContent = 'Moedas e cripto marcadas "ao vivo" se atualizam a cada minuto. Os quadros escuros mostram o preço e o gráfico do dia pelo TradingView (Ásia com o último fechamento e o gráfico do mês). As linhas restantes mostram a última leitura do resumo, com a hora ao lado.';
+  if (minis) $('painelSub').textContent = 'Moedas e cripto marcadas "ao vivo" se atualizam a cada minuto. Os quadros escuros mostram o preço e o gráfico do dia pelo TradingView. As linhas restantes mostram a última leitura do resumo, com a hora ao lado.';
   else if (vivos) $('painelSub').textContent = 'Linhas marcadas "ao vivo" se atualizam a cada minuto. As demais mostram a última leitura do resumo, com a hora ao lado, e estão ao vivo na tabela do topo.';
 }
 async function precosAoVivo() {
