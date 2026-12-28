@@ -68,8 +68,11 @@ function renderBars(d) {
   });
 }
 
+const AO_VIVO = new Set(['S&P 500','Nasdaq','Dow Jones','Ibovespa','Dólar/real','DXY','Euro','Iene por dólar','Ouro','Brent','WTI','Bitcoin','Ether','Nikkei','Hang Seng','Kospi','DAX futuro','Bitcoin futuro']);
 function renderPainel(d) {
-  $('painelTab').innerHTML = d.precos.map(g => `
+  const grupos = d.precos.map(g => ({...g, itens: g.itens.filter(i => !AO_VIVO.has(i.nome))})).filter(g => g.itens.length);
+  $('painelTab').innerHTML = grupos.length ? '' : '<p class="vazio">Neste dia, todos os mercados do resumo estão nas cotações ao vivo.</p>';
+  $('painelTab').innerHTML += grupos.map(g => `
     <div class="grupo">
       <h3>${esc(g.grupo)}</h3>
       <table>
@@ -85,7 +88,7 @@ function renderPainel(d) {
 }
 
 function renderMult() {
-  if (!series) return;
+  if (!series || !$('mult')) return;
   $('evoTit').textContent = series.titulo || 'Evolução';
   const box = $('mult');
   box.innerHTML = series.series.map((s, k) => {
@@ -174,6 +177,8 @@ async function abrirDia(data) {
   $('manchete').textContent = d.manchete;
   $('linhaFina').textContent = d.linha_fina || '';
   $('topMeta').textContent = ok === indice.dias[0].data ? 'Último resumo: ' + d.rotulo.split(',')[0] + ', ' + d.atualizado : 'Vendo o arquivo de ' + d.rotulo;
+  $('kpiTit').textContent = 'Números do resumo das ' + d.atualizado + ', para comparar com agora';
+  $('movTit').textContent = 'Como cada mercado andava no resumo das ' + d.atualizado;
   renderKpis(d); renderBars(d); renderPainel(d); renderLinha(d); renderTend(d); renderTextos(d); renderHist();
 }
 
@@ -241,7 +246,21 @@ function montarAoVivo() {
     symbols: VIVO.tabs.flatMap(t => t.symbols).map(x => ({proName: x.s, title: x.d})),
     showSymbolLogo: true, isTransparent: true, displayMode: 'adaptive', colorTheme: 'dark', locale: 'br'
   }, 'Cotações');
+  const quotes = (alvo, grupos) => widgetTV(alvo, 'embed-widget-market-quotes.js', {
+    width: '100%', height: '100%', symbolsGroups: grupos, showSymbolLogo: true,
+    isTransparent: true, colorTheme: dk ? 'dark' : 'light', locale: 'br'
+  }, 'Cotações');
+  const nm = x => ({name: x.s, displayName: x.d});
+  quotes($('heroVivo'), [{name: 'Agora', symbols: [
+    {s: 'FOREXCOM:SPXUSD', d: 'S&P 500'}, {s: 'FOREXCOM:NSXUSD', d: 'Nasdaq 100'}, {s: 'FOREXCOM:DJI', d: 'Dow Jones'},
+    {s: 'BMFBOVESPA:IBOV', d: 'Ibovespa'}, {s: 'FX_IDC:USDBRL', d: 'Dólar/real'}, {s: 'CAPITALCOM:DXY', d: 'DXY'},
+    {s: 'CMCMARKETS:GOLD', d: 'Ouro'}, {s: 'TVC:UKOIL', d: 'Petróleo Brent'}, {s: 'BITSTAMP:BTCUSD', d: 'Bitcoin'}].map(nm)}]);
+  quotes($('painelVivo'), [
+    {name: 'Bolsas', symbols: [...VIVO.tabs[0].symbols, {s: 'INDEX:HSI', d: 'Hang Seng'}, {s: 'INDEX:KSIC', d: 'Kospi'}, {s: 'INDEX:DEU40', d: 'DAX'}].map(nm)},
+    ...VIVO.tabs.slice(1).map(t => ({name: t.title, symbols: t.symbols.map(nm)}))
+  ]);
   setTimeout(() => {
+    for (const id of ['heroVivo', 'painelVivo']) if (!$(id).querySelector('iframe')) $(id).innerHTML = '<div class="vivo-off">As cotações ao vivo aparecem no site publicado.</div>';
     if (!painel.querySelector('iframe')) {
       $('vivoBox').innerHTML = '<div class="vivo-off">As cotações ao vivo do TradingView aparecem no site publicado. Esta prévia não consegue carregar conteúdo de fora.</div>';
       $('fita').hidden = true;
@@ -255,7 +274,6 @@ montarAoVivo();
     [indice, series] = await Promise.all([getJSON('data/index.json'), getJSON('data/series.json').catch(() => null)]);
     document.title = indice.site.nome;
     $('marca').textContent = indice.site.nome; $('rodNome').textContent = indice.site.nome;
-    renderMult();
     await abrirDia(location.hash.slice(1));
   } catch (err) {
     $('topMeta').textContent = 'Não consegui carregar os dados agora.';
