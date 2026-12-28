@@ -1,0 +1,8 @@
+{
+  "site": {"nome": "Pulso do Mercado", "descricao": "Resumos diários do mercado americano e brasileiro: preços, notícias, agenda e tendências pouco faladas."},
+  "dias": [
+    {"data": "2026-12-28", "rotulo": "28/12", "dia_semana": "Seg", "manchete": "O ataque dos EUA a Cuba piorou a abertura", "sp500": -0.55, "ibov": -1.05},
+    {"data": "2026-12-25", "rotulo": "25/12", "dia_semana": "Sex", "manchete": "Natal com o mercado quase todo parado", "sp500": null, "ibov": null},
+    {"data": "2026-12-24", "rotulo": "24/12", "dia_semana": "Qui", "manchete": "Wall Street fecha a véspera de Natal em alta", "sp500": 0.71, "ibov": null}
+  ]
+}

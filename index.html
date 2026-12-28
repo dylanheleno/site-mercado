@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulso do Mercado</title>
+<meta name="claude:search" content="Site de resumos diários do mercado financeiro dos EUA e do Brasil, em português. Mostra a manchete do dia, os principais números, um gráfico de barras com a variação de cada mercado, um painel de preços, pequenos gráficos de evolução, tendências pouco faladas, notícias, agenda e o histórico dos dias. Visual de página de jornal financeiro, com fundo rosado e tipografia forte.">
+<meta name="description" content="Resumos diários do mercado americano e brasileiro: preços, notícias, agenda e tendências pouco faladas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="marca" href="./" id="marca">Pulso do Mercado</a>
+    <span class="top-meta" id="topMeta">Carregando os dados…</span>
+  </div>
+</header>
+
+<nav class="secoes" aria-label="Seções">
+  <div class="wrap scroll" id="nav">
+    <button data-go="painel">Painel de preços</button>
+    <button data-go="evolucao">Evolução</button>
+    <button data-go="dia">Ao longo do dia</button>
+    <button data-go="tendencias">Tendências</button>
+    <button data-go="noticias">Notícias</button>
+    <button data-go="agenda">Agenda</button>
+    <button data-go="historico">Histórico</button>
+  </div>
+</nav>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-txt">
+        <p class="data" id="dataDia"></p>
+        <h1 id="manchete">Resumo do mercado</h1>
+        <p class="fina" id="linhaFina"></p>
+        <div class="kpis" id="kpis"></div>
+      </div>
+      <figure class="hero-graf">
+        <figcaption>
+          <strong>Quanto cada mercado anda no dia</strong>
+          <span id="movRef"></span>
+        </figcaption>
+        <div class="div-bars" id="movBars" role="img" aria-label="Variação percentual de cada mercado no dia"></div>
+        <p class="nota" id="movFora"></p>
+      </figure>
+    </div>
+  </section>
+
+  <section id="painel" class="faixa">
+    <div class="wrap">
+      <h2>Painel de preços</h2>
+      <p class="sub">Último dado de cada mercado. A coluna de referência mostra a hora (Brasília) ou o dia do número.</p>
+      <div class="painel" id="painelTab"></div>
+    </div>
+  </section>
+
+  <section id="evolucao" class="faixa alt">
+    <div class="wrap">
+      <h2 id="evoTit">Desde a véspera de Natal</h2>
+      <p class="sub">Cada ponto é um resumo publicado. As séries ganham pontos a cada atualização.</p>
+      <div class="mult" id="mult"></div>
+    </div>
+  </section>
+
+  <section id="dia" class="faixa">
+    <div class="wrap">
+      <h2>Ao longo do dia</h2>
+      <p class="sub">Os resumos saem às 8h, 12h, 15h e 18h, em dias úteis.</p>
+      <ol class="linha" id="linhaDia"></ol>
+    </div>
+  </section>
+
+  <section id="tendencias" class="faixa escura">
+    <div class="wrap">
+      <h2>Tendências pouco faladas</h2>
+      <p class="sub">Do que mais pode importar para o que menos importa, garimpadas no X, no Reddit e em notícias.</p>
+      <ol class="tend" id="tend"></ol>
+    </div>
+  </section>
+
+  <section id="noticias" class="faixa">
+    <div class="wrap duas">
+      <div>
+        <h2>Notícias quentes</h2>
+        <div class="lista" id="noticiasL"></div>
+      </div>
+      <div>
+        <h2>O que move o mercado</h2>
+        <div class="lista" id="motoresL"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="agenda" class="faixa alt">
+    <div class="wrap duas">
+      <div>
+        <h2>Agenda</h2>
+        <ul class="agenda" id="agendaL"></ul>
+      </div>
+      <aside class="olho" id="olho" hidden>
+        <h3>Fique de olho</h3>
+        <p id="olhoTxt"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="historico" class="faixa">
+    <div class="wrap">
+      <h2>Histórico</h2>
+      <p class="sub">Escolha um dia para ver o resumo completo.</p>
+      <div class="hist" id="hist"></div>
+      <details class="fontes" id="fontesBox">
+        <summary>Fontes do dia</summary>
+        <ul id="fontesL"></ul>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p><strong id="rodNome">Pulso do Mercado</strong>. Conteúdo informativo, montado a partir de fontes públicas. Não é recomendação de investimento.</p>
+    <p class="nota">Preços podem ter atraso e mudar ao longo do dia. Confira a fonte antes de decidir.</p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+  "data": "2026-12-24",
+  "rotulo": "Quinta, 24 de dezembro de 2026",
+  "atualizado": "18h",
+  "manchete": "Wall Street fecha a véspera de Natal em alta, e o VIX cai ao menor nível em mais de dois meses",
+  "linha_fina": "O Dow sobe 1,95% na semana e o S&P 500, 1,78%. O volume foi fraco e a B3 não abriu.",
+  "destaques": [
+    {"nome": "S&P 500", "valor": 7431, "casas": 0, "var": 0.71, "ref": "fech."},
+    {"nome": "Nasdaq", "valor": 25187, "casas": 0, "var": 0.63, "ref": "fech."},
+    {"nome": "Dow Jones", "valor": 50539, "casas": 0, "var": 0.86, "ref": "fech."},
+    {"nome": "VIX", "valor": 14.83, "casas": 2, "var": -5.4, "ref": "fech."},
+    {"nome": "Treasury 10 anos", "valor": 5.03, "casas": 2, "suf": "%", "var": null, "ref": "fech."},
+    {"nome": "Ouro", "valor": 3648, "casas": 0, "pre": "US$ ", "var": 0.8, "ref": "fech.", "nota": "aproximado"}
+  ],
+  "movimentos": {
+    "ref": "fechamento de Nova York",
+    "fora": "O VIX (−5,4%) fica fora do gráfico para não achatar as outras barras.",
+    "itens": [
+      {"nome": "WTI", "var": -0.9},
+      {"nome": "DXY", "var": -0.3},
+      {"nome": "Russell 2000", "var": 0.5},
+      {"nome": "Nasdaq", "var": 0.63},
+      {"nome": "S&P 500", "var": 0.71},
+      {"nome": "Ouro", "var": 0.8},
+      {"nome": "Dow Jones", "var": 0.86},
+      {"nome": "Bitcoin futuro", "var": 4.5}
+    ]
+  },
+  "precos": [
+    {"grupo": "Bolsas EUA", "itens": [
+      {"nome": "S&P 500", "valor": 7431, "casas": 0, "var": 0.71, "ref": "fech."},
+      {"nome": "Nasdaq", "valor": 25187, "casas": 0, "var": 0.63, "ref": "fech."},
+      {"nome": "Dow Jones", "valor": 50539, "casas": 0, "var": 0.86, "ref": "fech."},
+      {"nome": "Russell 2000", "valor": null, "var": 0.5, "ref": "fech."}
+    ]},
+    {"grupo": "Volatilidade", "itens": [
+      {"nome": "VIX", "valor": 14.83, "casas": 2, "var": -5.4, "ref": "fech.", "nota": "menor em mais de dois meses"}
+    ]},
+    {"grupo": "Juros EUA", "itens": [
+      {"nome": "Treasury 10 anos", "valor": 5.03, "casas": 2, "suf": "%", "var": null, "ref": "fech."}
+    ]},
+    {"grupo": "Moedas", "itens": [
+      {"nome": "DXY", "valor": null, "var": -0.3, "ref": "fech."}
+    ]},
+    {"grupo": "Commodities", "itens": [
+      {"nome": "Ouro", "valor": 3648, "casas": 0, "pre": "US$ ", "var": 0.8, "ref": "fech.", "nota": "aproximado"},
+      {"nome": "WTI", "valor": 80.6, "casas": 2, "pre": "US$ ", "var": -0.9, "ref": "fech.", "nota": "aproximado"}
+    ]},
+    {"grupo": "Cripto", "itens": [
+      {"nome": "Bitcoin futuro", "valor": 49600, "casas": 0, "pre": "US$ ", "var": 4.5, "ref": "fech.", "nota": "passou de US$ 50 mil pela 1ª vez desde 9/12"}
+    ]}
+  ],
+  "atualizacoes": [
+    {"hora": "18h", "titulo": "Fechamento da véspera de Natal", "texto": "Bolsas americanas fecham em alta, com volume fraco de 10,4 bi de ações contra a média de 18,6 bi. Os EUA não abrem na sexta e voltam na segunda, 28/12."}
+  ],
+  "noticias": [
+    {"titulo": "Lei de chips", "texto": "Trump disse que vai assinar a lei que aperta a venda de chips de IA para a China, e Pequim avalia retaliar."},
+    {"titulo": "Volume", "texto": "Ficou fraco, com 10,4 bi de ações contra a média de 18,6 bi."}
+  ],
+  "motores": [],
+  "tendencias": [
+    {"titulo": "Chips andando de lado", "texto": "O SOX caiu 0,9% no dia e 4,4% na semana, enquanto o S&P subia. Quem puxou o índice foi comunicação (+1,2%), com Meta e Alphabet.", "origem": "Dados de mercado", "status": "confirmado"},
+    {"titulo": "Terras raras", "texto": "USA Rare Earth, MP e Critical Metals viraram para alta nos minutos finais com a lei de chips. Uma retaliação da China pode mexer nesse grupo.", "origem": "Notícias", "status": "confirmado"},
+    {"titulo": "Small caps perdendo fôlego", "texto": "O Russell ficou atrás do S&P pelo 8º pregão seguido, e a vantagem no ano caiu para cerca de 0,3 ponto.", "origem": "Dados de mercado", "status": "confirmado"},
+    {"titulo": "Crédito privado comprando ativos listados", "texto": "Um fundo da Ares vai comprar a XPLR a US$ 11 por cota, e a ação quase dobrou. Pode ser sinal de fechamento de capital de empresas de energia descontadas.", "origem": "Notícias", "status": "confirmado"}
+  ],
+  "agenda": [],
+  "olho": null,
+  "fontes": []
+}

@@ -1,0 +1,92 @@
+{
+  "data": "2026-12-25",
+  "rotulo": "Sexta, 25 de dezembro de 2026",
+  "atualizado": "8h",
+  "manchete": "Natal com o mercado quase todo parado: EUA, Europa e B3 fechados, e só Tóquio, a China e as criptomoedas negociam",
+  "linha_fina": "O S&P 500 e o Dow ficaram em nível recorde no fechamento de 24/12. O volume baixo faz os últimos movimentos valerem menos como sinal.",
+  "destaques": [
+    {"nome": "S&P 500", "valor": 7430.92, "casas": 2, "var": 0.71, "ref": "fech. 24/12"},
+    {"nome": "Dow Jones", "valor": 50539.15, "casas": 2, "var": 0.86, "ref": "fech. 24/12"},
+    {"nome": "Nikkei", "valor": 60245, "casas": 0, "var": -0.6, "ref": "25/12"},
+    {"nome": "Ibovespa", "valor": 166987, "casas": 0, "var": 0.63, "ref": "fech. 23/12"},
+    {"nome": "Bitcoin", "valor": 49300, "casas": 0, "pre": "US$ ", "var": 4.5, "nota": "+4,5% a +5% em 24h", "ref": "25/12"},
+    {"nome": "Treasury 10 anos", "valor": 5.03, "casas": 2, "suf": "%", "var": null, "ref": "25/12"}
+  ],
+  "movimentos": {
+    "ref": "último dado de cada mercado: 25/12 na Ásia e em cripto, 24/12 nos EUA, 23/12 no Brasil",
+    "fora": null,
+    "itens": [
+      {"nome": "Xangai", "var": -0.8},
+      {"nome": "Nikkei", "var": -0.6},
+      {"nome": "WTI", "var": -0.44},
+      {"nome": "DXY", "var": -0.28},
+      {"nome": "Brent", "var": 0.17},
+      {"nome": "Ibovespa", "var": 0.63},
+      {"nome": "Nasdaq", "var": 0.63},
+      {"nome": "S&P 500", "var": 0.71},
+      {"nome": "Ouro", "var": 0.78},
+      {"nome": "Dow Jones", "var": 0.86},
+      {"nome": "Ether", "var": 2.4},
+      {"nome": "Bitcoin", "var": 4.5}
+    ]
+  },
+  "precos": [
+    {"grupo": "Bolsas EUA", "itens": [
+      {"nome": "S&P 500", "valor": 7430.92, "casas": 2, "var": 0.71, "ref": "fech. 24/12", "nota": "recorde"},
+      {"nome": "Nasdaq", "valor": 25187.15, "casas": 2, "var": 0.63, "ref": "fech. 24/12"},
+      {"nome": "Dow Jones", "valor": 50539.15, "casas": 2, "var": 0.86, "ref": "fech. 24/12", "nota": "recorde"}
+    ]},
+    {"grupo": "Ásia", "itens": [
+      {"nome": "Nikkei", "valor": 60245, "casas": 0, "var": -0.6, "ref": "25/12"},
+      {"nome": "Xangai", "valor": 3557.74, "casas": 2, "var": -0.8, "ref": "25/12"}
+    ]},
+    {"grupo": "Brasil", "itens": [
+      {"nome": "Ibovespa", "valor": 166987, "casas": 0, "var": 0.63, "ref": "fech. 23/12"},
+      {"nome": "Dólar/real", "valor": 5.6476, "casas": 4, "pre": "R$ ", "var": -0.1, "ref": "23/12"}
+    ]},
+    {"grupo": "Volatilidade", "itens": [
+      {"nome": "VIX", "valor": 14.82, "casas": 2, "var": -5.5, "ref": "fech. 24/12"}
+    ]},
+    {"grupo": "Juros EUA", "itens": [
+      {"nome": "Treasury 2 anos", "valor": 4.86, "casas": 2, "suf": "%", "var": null, "ref": "25/12"},
+      {"nome": "Treasury 10 anos", "valor": 5.03, "casas": 2, "suf": "%", "var": null, "ref": "25/12"}
+    ]},
+    {"grupo": "Moedas", "itens": [
+      {"nome": "DXY", "valor": 106.05, "casas": 2, "var": -0.28, "ref": "25/12"},
+      {"nome": "Euro", "valor": 1.0704, "casas": 4, "pre": "US$ ", "var": null, "ref": "25/12"},
+      {"nome": "Iene por dólar", "valor": 161.82, "casas": 2, "var": null, "ref": "25/12"}
+    ]},
+    {"grupo": "Commodities", "itens": [
+      {"nome": "Ouro", "valor": 3646.7, "casas": 1, "pre": "US$ ", "var": 0.78, "ref": "25/12"},
+      {"nome": "Brent", "valor": 90.8, "casas": 2, "pre": "US$ ", "var": 0.17, "ref": "ajuste 24/12"},
+      {"nome": "WTI", "valor": 80.93, "casas": 2, "pre": "US$ ", "var": -0.44, "ref": "ajuste 24/12"}
+    ]},
+    {"grupo": "Cripto", "itens": [
+      {"nome": "Bitcoin", "valor": 49300, "casas": 0, "pre": "US$ ", "var": 4.5, "ref": "25/12", "nota": "entre US$ 49,1 mil e 49,5 mil"},
+      {"nome": "Ether", "valor": 1561, "casas": 0, "pre": "US$ ", "var": 2.4, "ref": "25/12"}
+    ]}
+  ],
+  "atualizacoes": [
+    {"hora": "8h", "titulo": "Feriado de Natal", "texto": "Mercado quase todo parado: EUA, Europa e B3 fechados. Só Tóquio, a China e as criptomoedas negociam."}
+  ],
+  "noticias": [],
+  "motores": [
+    {"titulo": "Trégua EUA-China", "texto": "Foi estendida até 10/jul/2027, mas a lei americana que restringe chips de IA pode levar a China a retaliar com terras raras."},
+    {"titulo": "Fed", "texto": "Com o PCE em 3,8% em 12 meses, o mercado precifica alta de 0,25 p.p. em janeiro, e por isso o 10 anos segue acima de 5%."},
+    {"titulo": "Cripto", "texto": "Cerca de US$ 10 bi em opções de bitcoin vencem hoje, com o sentimento ainda em \"medo extremo\"."},
+    {"titulo": "Volume baixo", "texto": "Os movimentos de 24/12 tiveram pouco giro, então valem menos como sinal."},
+    {"titulo": "Brasil", "texto": "O IPCA-15 de dezembro subiu 0,67% e acumula 5,08% em 2026, acima do teto da meta. Saíram nomes da equipe econômica de Trabuco para 2027."}
+  ],
+  "tendencias": [],
+  "agenda": [
+    {"hora": "Dia todo", "evento": "Sem dados relevantes. EUA, Frankfurt e Paris voltam na segunda, 28/12, e Londres só na terça."}
+  ],
+  "olho": "Se a China retaliar a lei dos chips com terras raras, isso pode acabar com o rali de Natal na reabertura.",
+  "fontes": [
+    "https://www.kitco.com/news/off-the-wire/2026-12-24/wall-street-ends-higher-christmas-eve-trade-optimism-megacap-gains",
+    "https://www.ksat.com/business/2026/12/25/shares-fall-in-japan-and-china-after-us-stocks-finish-a-second-straight-winning-week/",
+    "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-25-2026",
+    "https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-sobe-063-com-anuncio-de-equipe-economica-e-dados-de-inflacao-dolar-cai-a-r-564/",
+    "https://www.marketsunpacked.com/2026/12/market-hours-christmas-new-year-2026.html"
+  ]
+}
