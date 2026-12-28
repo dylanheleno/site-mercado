@@ -176,6 +176,21 @@ tr:hover td{background:var(--band)}
 .fontes summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .fontes li{font-size:14px;margin:4px 0;overflow-wrap:anywhere}
 
+/* ao vivo */
+.fita{background:var(--deep);border-bottom:1px solid var(--dline);min-height:46px}
+.fita .tv{max-width:1600px;margin:0 auto}
+.vivo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:start}
+.vivo-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;min-height:480px}
+.vivo-box .tv{height:520px}
+.tv .tradingview-widget-container__widget{height:100%}
+.tv-cr{font-size:12.5px;color:var(--mut);padding:6px 8px 2px}
+.tv-cr a{color:var(--teal)}
+.fita .tv-cr{display:none}
+.atraso{list-style:none;margin:0;padding:0;border-top:2px solid var(--teal)}
+.atraso li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--mut)}
+.atraso b{color:var(--ink)}
+.vivo-off{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;min-height:460px;padding:24px;color:var(--mut)}
+
 /* rodapé e tooltip */
 .rodape{background:var(--deep);color:var(--deep-mut);padding:34px 0 40px;font-size:15px}
 .rodape strong{color:var(--deep-ink)}
@@ -184,7 +199,7 @@ tr:hover td{background:var(--band)}
 .tip b{display:block}
 
 @media(max-width:900px){
-  .hero-in,.duas{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hero-in,.duas,.vivo{grid-template-columns:minmax(0,1fr);gap:28px}
   .linha{grid-template-columns:repeat(2,minmax(0,1fr))}
   .linha li:nth-child(3){padding-left:0;border-left:0}
   .olho{margin-top:0}

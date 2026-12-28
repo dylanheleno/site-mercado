@@ -190,6 +190,66 @@ document.addEventListener('click', e => {
 });
 addEventListener('hashchange', () => abrirDia(location.hash.slice(1)));
 
+// Cotações ao vivo (widgets gratuitos do TradingView)
+const VIVO = {
+  tabs: [
+    {title: 'Índices', symbols: [
+      {s: 'FOREXCOM:SPXUSD', d: 'S&P 500'}, {s: 'FOREXCOM:NSXUSD', d: 'Nasdaq 100'}, {s: 'FOREXCOM:DJI', d: 'Dow Jones'},
+      {s: 'BMFBOVESPA:IBOV', d: 'Ibovespa'}, {s: 'INDEX:NKY', d: 'Nikkei 225'}]},
+    {title: 'Moedas', symbols: [
+      {s: 'FX_IDC:USDBRL', d: 'Dólar/real'}, {s: 'INDEX:DXY', d: 'DXY'}, {s: 'FX_IDC:EURUSD', d: 'Euro/dólar'}, {s: 'FX_IDC:USDJPY', d: 'Dólar/iene'}]},
+    {title: 'Juros e commodities', symbols: [
+      {s: 'TVC:US10Y', d: 'Treasury 10 anos'}, {s: 'TVC:USOIL', d: 'Petróleo WTI'}, {s: 'TVC:UKOIL', d: 'Petróleo Brent'}, {s: 'CMCMARKETS:GOLD', d: 'Ouro'}]},
+    {title: 'Cripto', symbols: [
+      {s: 'BITSTAMP:BTCUSD', d: 'Bitcoin'}, {s: 'BITSTAMP:ETHUSD', d: 'Ether'}]}
+  ]
+};
+const escuro = () => {
+  const t = document.documentElement.dataset.theme;
+  return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+};
+function widgetTV(alvo, arquivo, cfg, credito) {
+  const box = document.createElement('div');
+  box.className = 'tv tradingview-widget-container';
+  const w = document.createElement('div');
+  w.className = 'tradingview-widget-container__widget';
+  const cr = document.createElement('div');
+  cr.className = 'tv-cr tradingview-widget-copyright';
+  cr.innerHTML = `<a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">${esc(credito)}</a> por TradingView`;
+  const sc = document.createElement('script');
+  sc.type = 'text/javascript'; sc.async = true;
+  sc.src = 'https://s3.tradingview.com/external-embedding/' + arquivo;
+  sc.textContent = JSON.stringify(cfg);
+  box.append(w, cr, sc);
+  alvo.replaceChildren(box);
+  return box;
+}
+function montarAoVivo() {
+  const dk = escuro();
+  const cores = dk ? {up: '#3fa4cc', dn: '#e07f57', grid: 'rgba(36,50,60,0.6)', font: '#93a3ae', act: 'rgba(63,164,204,0.14)'}
+                   : {up: '#1a86a8', dn: '#c8553a', grid: 'rgba(211,221,227,0.7)', font: '#4f5f6a', act: 'rgba(26,134,168,0.12)'};
+  const painel = widgetTV($('vivoBox'), 'embed-widget-market-overview.js', {
+    colorTheme: dk ? 'dark' : 'light', dateRange: '1D', showChart: true, locale: 'br',
+    width: '100%', height: '100%', isTransparent: true, showSymbolLogo: true, showFloatingTooltip: true,
+    plotLineColorGrowing: cores.up, plotLineColorFalling: cores.dn,
+    belowLineFillColorGrowing: 'rgba(0,0,0,0)', belowLineFillColorFalling: 'rgba(0,0,0,0)',
+    belowLineFillColorGrowingBottom: 'rgba(0,0,0,0)', belowLineFillColorFallingBottom: 'rgba(0,0,0,0)',
+    gridLineColor: cores.grid, scaleFontColor: cores.font, symbolActiveColor: cores.act,
+    tabs: VIVO.tabs
+  }, 'Mercados');
+  widgetTV($('fita'), 'embed-widget-ticker-tape.js', {
+    symbols: VIVO.tabs.flatMap(t => t.symbols).map(x => ({proName: x.s, title: x.d})),
+    showSymbolLogo: true, isTransparent: true, displayMode: 'adaptive', colorTheme: 'dark', locale: 'br'
+  }, 'Cotações');
+  setTimeout(() => {
+    if (!painel.querySelector('iframe')) {
+      $('vivoBox').innerHTML = '<div class="vivo-off">As cotações ao vivo do TradingView aparecem no site publicado. Esta prévia não consegue carregar conteúdo de fora.</div>';
+      $('fita').hidden = true;
+    }
+  }, 7000);
+}
+montarAoVivo();
+
 (async () => {
   try {
     [indice, series] = await Promise.all([getJSON('data/index.json'), getJSON('data/series.json').catch(() => null)]);

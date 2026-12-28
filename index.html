@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pulso do Mercado</title>
-<meta name="claude:search" content="Site de resumos diários do mercado financeiro dos EUA e do Brasil, em português. Mostra a manchete do dia, os principais números, um gráfico de barras com a variação de cada mercado, um painel de preços, pequenos gráficos de evolução, tendências pouco faladas, notícias, agenda e o histórico dos dias. Visual de terminal financeiro moderno, em tons de grafite e azul petróleo, com números em fonte monoespaçada.">
+<meta name="claude:search" content="Site de resumos diários do mercado financeiro dos EUA e do Brasil, em português. Mostra cotações ao vivo, a manchete do dia, os principais números, um gráfico de barras com a variação de cada mercado, um painel de preços, pequenos gráficos de evolução, tendências pouco faladas, notícias, agenda e o histórico dos dias. Visual de terminal financeiro moderno, em tons de grafite e azul petróleo, com números em fonte monoespaçada.">
 <meta name="description" content="Resumos diários do mercado americano e brasileiro: preços, notícias, agenda e tendências pouco faladas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,8 +20,11 @@
   </div>
 </header>
 
+<div class="fita" id="fita" aria-label="Cotações ao vivo"></div>
+
 <nav class="secoes" aria-label="Seções">
   <div class="wrap scroll" id="nav">
+    <button data-go="aovivo">Ao vivo</button>
     <button data-go="painel">Painel de preços</button>
     <button data-go="evolucao">Evolução</button>
     <button data-go="dia">Ao longo do dia</button>
@@ -52,7 +55,24 @@
     </div>
   </section>
 
-  <section id="painel" class="faixa">
+  <section id="aovivo" class="faixa">
+    <div class="wrap">
+      <h2>Mercado ao vivo</h2>
+      <p class="sub">Cotações que se atualizam sozinhas enquanto a página está aberta. A análise de cada dia continua logo abaixo, nos resumos.</p>
+      <div class="vivo">
+        <div class="vivo-box" id="vivoBox"></div>
+        <ul class="atraso">
+          <li><b>Moedas e cripto:</b> em tempo real.</li>
+          <li><b>Ibovespa:</b> com 15 minutos de atraso.</li>
+          <li><b>S&amp;P 500, Nasdaq e Dow:</b> contratos da FOREX.com que acompanham os índices de perto, mas não são a cotação oficial.</li>
+          <li><b>Juros, petróleo e ouro:</b> cotações de referência do TradingView, que podem ter atraso.</li>
+          <li><b>VIX:</b> segue nos resumos, porque não entra nas cotações gratuitas.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="painel" class="faixa alt">
     <div class="wrap">
       <h2>Painel de preços</h2>
       <p class="sub">Último dado de cada mercado. A coluna de referência mostra a hora (Brasília) ou o dia do número.</p>
@@ -60,7 +80,7 @@
     </div>
   </section>
 
-  <section id="evolucao" class="faixa alt">
+  <section id="evolucao" class="faixa">
     <div class="wrap">
       <h2 id="evoTit">Desde a véspera de Natal</h2>
       <p class="sub">Cada ponto é um resumo publicado. As séries ganham pontos a cada atualização.</p>
@@ -68,7 +88,7 @@
     </div>
   </section>
 
-  <section id="dia" class="faixa">
+  <section id="dia" class="faixa alt">
     <div class="wrap">
       <h2>Ao longo do dia</h2>
       <p class="sub">Os resumos saem às 8h, 12h, 15h e 18h, em dias úteis.</p>
