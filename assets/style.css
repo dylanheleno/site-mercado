@@ -157,6 +157,8 @@ tr:hover td{background:var(--band)}
 /* agenda */
 .agenda{list-style:none;margin:14px 0 0;padding:0;border-top:2px solid var(--teal)}
 .agenda li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.agenda li.pais{display:block;font-weight:700;font-size:13.5px;color:var(--mut);padding:16px 0 6px;border-bottom:1px solid var(--line)}
+.agenda li.pais:first-child{padding-top:10px}
 .agenda .h{font-family:var(--mono);color:var(--teal);font-weight:800;font-variant-numeric:tabular-nums}
 .olho{align-self:start;background:var(--deep);color:var(--deep-ink);border-radius:10px;padding:24px 26px;margin-top:48px}
 .olho h3{color:var(--acc2);margin-bottom:8px}

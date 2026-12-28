@@ -154,7 +154,10 @@ const itens = l => l.length ? l.map(n => `<div class="item"><b>${esc(n.titulo)}<
 function renderTextos(d) {
   $('noticiasL').innerHTML = itens(d.noticias);
   $('motoresL').innerHTML = itens(d.motores);
-  $('agendaL').innerHTML = d.agenda.length ? d.agenda.map(a => `<li><span class="h">${esc(a.hora)}</span><span>${esc(a.evento)}</span></li>`).join('') : '<li><span class="vazio">Sem agenda registrada.</span></li>';
+  const paises = [...new Set(d.agenda.map(a => a.pais || ''))];
+  $('agendaL').innerHTML = d.agenda.length ? paises.map(pa => (pa ? `<li class="pais">${esc(pa)}</li>` : '') +
+    d.agenda.filter(a => (a.pais || '') === pa).map(a => `<li><span class="h">${esc(a.hora)}</span><span>${esc(a.evento)}</span></li>`).join('')).join('')
+    : '<li><span class="vazio">Sem agenda registrada.</span></li>';
   $('olho').hidden = !d.olho; $('olhoTxt').textContent = d.olho || '';
   $('fontesL').innerHTML = d.fontes.map(u => /^https:\/\//.test(u) ? `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(u.replace(/^https:\/\/(www\.)?/, '').split('/')[0])}</a> <span class="nota">${esc(u.replace(/^https:\/\//, ''))}</span></li>` : '').join('');
   $('fontesBox').hidden = !d.fontes.length;
