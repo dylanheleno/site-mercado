@@ -260,20 +260,16 @@ const FONTES = {
   'Dólar/real': {f: 'awe', k: 'USDBRL', pre: 'R$ ', casas: 4},
   'Euro': {f: 'awe', k: 'EURUSD', pre: 'US$ ', casas: 4},
   'Iene por dólar': {f: 'awe', k: 'USDJPY', casas: 2},
-  'Bitcoin': {f: 'bin', k: 'BTCUSDT', pre: 'US$ ', casas: 0},
-  'Ether': {f: 'bin', k: 'ETHUSDT', pre: 'US$ ', casas: 0}
+  'Bitcoin': {f: 'awe', k: 'BTCUSD', pre: 'US$ ', casas: 0},
+  'Ether': {f: 'awe', k: 'ETHUSD', pre: 'US$ ', casas: 0}
 };
 const hhmm = () => new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo'});
 async function precosAoVivo() {
   const vals = {};
   try {
-    const r = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-USD,USD-JPY');
-    if (r.ok) { const j = await r.json(); for (const k in j) vals[k] = {v: +j[k].bid, c: +j[k].pctChange, base: 'dia'}; }
+    const r = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-USD,USD-JPY,BTC-USD,ETH-USD', {cache: 'no-store'});
+    if (r.ok) { const j = await r.json(); for (const k in j) vals[k] = {v: +String(j[k].bid).replace(',', '.'), c: +String(j[k].pctChange).replace(',', '.'), base: 'dia'}; }
   } catch (e) { console.warn('awesomeapi', e); }
-  try {
-    const r = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=' + encodeURIComponent('["BTCUSDT","ETHUSDT"]'));
-    if (r.ok) { for (const t of await r.json()) vals[t.symbol] = {v: +t.lastPrice, c: +t.priceChangePercent, base: '24h'}; }
-  } catch (e) { console.warn('binance', e); }
   const agora = hhmm(); let vivos = 0;
   document.querySelectorAll('#painelTab tr[data-nome]').forEach(tr => {
     const f = FONTES[tr.dataset.nome]; const x = f && vals[f.k];
