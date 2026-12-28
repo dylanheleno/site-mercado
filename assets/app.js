@@ -82,6 +82,35 @@ function renderPainel(d) {
         </tbody>
       </table>
     </div>`).join('');
+  if (indice && diaAtual === indice.dias[0].data) { miniQuadros(); textoPainel(); }
+}
+
+// Mini quadros do TradingView nas linhas que não têm fonte própria ao vivo
+const MINI = {
+  'S&P 500': 'FOREXCOM:SPXUSD', 'Nasdaq': 'FOREXCOM:NSXUSD', 'Dow Jones': 'FOREXCOM:DJI',
+  'Ibovespa': 'BMFBOVESPA:IBOV', 'Nikkei': 'INDEX:NKY', 'Hang Seng': 'INDEX:HSI', 'Kospi': 'INDEX:KSIC',
+  'DXY': 'CAPITALCOM:DXY',
+  'Ouro': 'CMCMARKETS:GOLD', 'Brent': 'TVC:UKOIL', 'WTI': 'TVC:USOIL'
+};
+function miniQuadros() {
+  document.querySelectorAll('#painelTab tr[data-nome]').forEach(tr => {
+    const sym = MINI[tr.dataset.nome]; if (!sym) return;
+    const antes = [...tr.children].slice(1).map(td => td.cloneNode(true));
+    const td = document.createElement('td');
+    td.colSpan = 3; td.className = 'mini-td';
+    const alvo = document.createElement('div'); alvo.className = 'mini';
+    td.append(alvo);
+    [...tr.children].slice(1).forEach(c => c.remove());
+    tr.append(td); tr.classList.add('com-mini');
+    widgetTV(alvo, 'embed-widget-mini-symbol-overview.js', {
+      symbol: sym, width: '100%', height: '100%', locale: 'br', dateRange: '1D',
+      colorTheme: 'dark', isTransparent: true, autosize: true, largeChartUrl: '',
+      chartOnly: false, noTimeScale: true
+    }, 'Gráfico');
+    setTimeout(() => {
+      if (td.isConnected && !td.querySelector('iframe')) { td.remove(); tr.append(...antes); tr.classList.remove('com-mini'); textoPainel(); }
+    }, 8000);
+  });
 }
 
 function renderMult() {
@@ -264,6 +293,12 @@ const FONTES = {
   'Ether': {f: 'awe', k: 'ETHUSD', pre: 'US$ ', casas: 0}
 };
 const hhmm = () => new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo'});
+function textoPainel() {
+  const vivos = document.querySelectorAll('#painelTab tr.ao-vivo').length;
+  const minis = document.querySelectorAll('#painelTab tr.com-mini').length;
+  if (minis) $('painelSub').textContent = 'Moedas e cripto marcadas "ao vivo" se atualizam a cada minuto. Os quadros escuros mostram o preço e o gráfico do dia pelo TradingView (Ásia com o último fechamento). As linhas restantes mostram a última leitura do resumo, com a hora ao lado.';
+  else if (vivos) $('painelSub').textContent = 'Linhas marcadas "ao vivo" se atualizam a cada minuto. As demais mostram a última leitura do resumo, com a hora ao lado, e estão ao vivo na tabela do topo.';
+}
 async function precosAoVivo() {
   const vals = {};
   try {
@@ -280,7 +315,7 @@ async function precosAoVivo() {
     td[3].innerHTML = `<span class="vivo-tag">ao vivo</span> ${esc(agora)}${x.base === '24h' ? ' · 24h' : ''}`;
     tr.classList.add('ao-vivo'); vivos++;
   });
-  if (vivos) $('painelSub').textContent = 'Linhas marcadas "ao vivo" se atualizam a cada minuto. As demais mostram a última leitura do resumo, com a hora ao lado, e estão ao vivo na tabela do topo.';
+  textoPainel();
 }
 
 (async () => {

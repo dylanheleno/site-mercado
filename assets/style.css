@@ -237,3 +237,10 @@ tr:hover td{background:var(--band)}
   .faixa{padding:40px 0}
 }
 @media(prefers-reduced-motion:no-preference){.bar{transition:width .5s ease,left .5s ease}}
+
+/* mini quadros do TradingView no painel */
+#painelTab tr.com-mini td.nome{vertical-align:middle}
+#painelTab td.mini-td{padding:6px 0}
+#painelTab .mini{height:92px;background:var(--deep);border-radius:10px;overflow:hidden;padding:2px 4px}
+#painelTab .mini .tv,#painelTab .mini .tradingview-widget-container__widget{height:100%}
+#painelTab .mini .tv-cr{display:none}
