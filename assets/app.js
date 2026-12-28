@@ -92,6 +92,7 @@ const MINI = {
   'DXY': 'CAPITALCOM:DXY',
   'Ouro': 'CMCMARKETS:GOLD', 'Brent': 'TVC:UKOIL', 'WTI': 'TVC:USOIL'
 };
+const FECHAMENTO = new Set(['INDEX:NKY', 'INDEX:HSI', 'INDEX:KSIC']);
 function miniQuadros() {
   document.querySelectorAll('#painelTab tr[data-nome]').forEach(tr => {
     const sym = MINI[tr.dataset.nome]; if (!sym) return;
@@ -104,7 +105,7 @@ function miniQuadros() {
     [...tr.children].forEach(c => c.remove());
     tr.append(td); tr.classList.add('com-mini');
     widgetTV(alvo, 'embed-widget-mini-symbol-overview.js', {
-      symbol: sym, width: '100%', height: '100%', locale: 'br', dateRange: '1D',
+      symbol: sym, width: '100%', height: '100%', locale: 'br', dateRange: FECHAMENTO.has(sym) ? '1M' : '1D',
       colorTheme: 'dark', isTransparent: true, autosize: true, largeChartUrl: '',
       chartOnly: false, noTimeScale: true
     }, 'Gráfico');
@@ -297,7 +298,7 @@ const hhmm = () => new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minu
 function textoPainel() {
   const vivos = document.querySelectorAll('#painelTab tr.ao-vivo').length;
   const minis = document.querySelectorAll('#painelTab tr.com-mini').length;
-  if (minis) $('painelSub').textContent = 'Moedas e cripto marcadas "ao vivo" se atualizam a cada minuto. Os quadros escuros mostram o preço e o gráfico do dia pelo TradingView (Ásia com o último fechamento). As linhas restantes mostram a última leitura do resumo, com a hora ao lado.';
+  if (minis) $('painelSub').textContent = 'Moedas e cripto marcadas "ao vivo" se atualizam a cada minuto. Os quadros escuros mostram o preço e o gráfico do dia pelo TradingView (Ásia com o último fechamento e o gráfico do mês). As linhas restantes mostram a última leitura do resumo, com a hora ao lado.';
   else if (vivos) $('painelSub').textContent = 'Linhas marcadas "ao vivo" se atualizam a cada minuto. As demais mostram a última leitura do resumo, com a hora ao lado, e estão ao vivo na tabela do topo.';
 }
 async function precosAoVivo() {
