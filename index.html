@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=10">
+<link rel="stylesheet" href="assets/style.css?v=11">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -70,7 +70,7 @@
   <section id="painel" class="faixa alt">
     <div class="wrap">
       <h2>Painel de preços</h2>
-      <p class="sub" id="painelSub">Dólar, euro, iene, bitcoin e ether se atualizam a cada minuto. Os demais mostram a última leitura do resumo, com a hora ao lado, e estão ao vivo na tabela do topo.</p>
+      <p class="sub" id="painelSub">Última leitura do resumo, com a hora ao lado. Os preços ao vivo estão na tabela do topo.</p>
       <div class="painel" id="painelTab"></div>
     </div>
   </section>
@@ -134,6 +134,6 @@
 </footer>
 
 <div class="tip" id="tip" role="tooltip" hidden></div>
-<script src="assets/app.js?v=10"></script>
+<script src="assets/app.js?v=11"></script>
 </body>
 </html>

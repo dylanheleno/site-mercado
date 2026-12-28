@@ -274,7 +274,7 @@ async function precosAoVivo() {
     const r = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=' + encodeURIComponent('["BTCUSDT","ETHUSDT"]'));
     if (r.ok) { for (const t of await r.json()) vals[t.symbol] = {v: +t.lastPrice, c: +t.priceChangePercent, base: '24h'}; }
   } catch (e) { console.warn('binance', e); }
-  const agora = hhmm();
+  const agora = hhmm(); let vivos = 0;
   document.querySelectorAll('#painelTab tr[data-nome]').forEach(tr => {
     const f = FONTES[tr.dataset.nome]; const x = f && vals[f.k];
     if (!x || !isFinite(x.v)) return;
@@ -282,8 +282,9 @@ async function precosAoVivo() {
     td[1].textContent = (f.pre || '') + num(x.v, f.casas);
     td[2].innerHTML = isFinite(x.c) ? `<span>${tri(x.c)}${esc(fmtVar(x.c))}</span>` : '<span class="r">—</span>';
     td[3].innerHTML = `<span class="vivo-tag">ao vivo</span> ${esc(agora)}${x.base === '24h' ? ' · 24h' : ''}`;
-    tr.classList.add('ao-vivo');
+    tr.classList.add('ao-vivo'); vivos++;
   });
+  if (vivos) $('painelSub').textContent = 'Linhas marcadas "ao vivo" se atualizam a cada minuto. As demais mostram a última leitura do resumo, com a hora ao lado, e estão ao vivo na tabela do topo.';
 }
 
 (async () => {
